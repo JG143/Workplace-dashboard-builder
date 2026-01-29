@@ -1,0 +1,28 @@
+<div
+  class="widget"
+  cdkDrag
+  [style.gridColumn]="widget.position.x + ' / span ' + widget.size.w"
+  [style.gridRow]="widget.position.y + ' / span ' + widget.size.h"
+  (cdkDragEnded)="onDragEnd($event)"
+>
+  <div class="widget-header" cdkDragHandle>
+    <input
+      [(ngModel)]="widget.title"
+      (blur)="update.emit()"
+      class="title-input"
+    />
+    <button (click)="removeWidget()">✖</button>
+  </div>
+
+  <div class="widget-content">
+    <ng-container [ngSwitch]="widget.type">
+      <app-todo-widget *ngSwitchCase="'todo'"></app-todo-widget>
+      <app-weather-widget *ngSwitchCase="'weather'"></app-weather-widget>
+      <app-chart-widget *ngSwitchCase="'chart'"></app-chart-widget>
+      <app-notes-widget *ngSwitchCase="'notes'"></app-notes-widget>
+    </ng-container>
+  </div>
+
+  <!-- Resize handle -->
+  <span class="resize-handle" (mousedown)="startResize($event)"></span>
+</div>

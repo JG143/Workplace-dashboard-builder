@@ -1,0 +1,40 @@
+<section class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="left-bar">
+                    <a href="#">Workplace Dashboard</a>
+                </div>
+            </div>
+    <div class="col-md-9">
+    <div class="right-bar">
+    <div class="menu">
+    <div class="widget-catalog">
+  <button (click)="addWidget('todo')">Add To-Do</button>
+  <button (click)="addWidget('weather')">Add Weather</button>
+  <button (click)="addWidget('chart')">Add Chart</button>
+  <button (click)="addWidget('notes')">Add Notes</button>
+</div>
+    <div class="exportbtn"><button (click)="exportDashboard()">Export Dashboard</button></div>
+</div>
+
+<div class="dashboard-grid">
+  <app-widget-wrapper
+    *ngFor="let widget of widgets"
+    [widget]="widget"
+    (remove)="removeWidget($event)" (update)="save()">
+  </app-widget-wrapper>
+</div>
+</div>
+</div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+

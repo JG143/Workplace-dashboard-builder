@@ -1,59 +1,152 @@
-# WorkplaceDashboardBuilder
+# Dynamic Workspace Dashboard Builder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.3.
+## 📌 Project Overview
 
-## Development server
+A customizable dashboard builder built with **Angular 20 (Standalone Components)**. Users can add, remove, drag, resize, and configure widgets. The layout and widget data persist across refreshes using **localStorage**.
 
-To start a local development server, run:
+This project was created as a **Frontend Engineer Machine Test** to demonstrate architecture design, state handling, drag-and-drop interactions, TypeScript correctness, and UI/UX considerations.
+
+---
+
+## 🚀 Features
+
+### Core Features
+
+* 🧩 **Dynamic Dashboard Canvas** (CSS Grid based)
+* 🖱️ **Drag & Drop Widgets** (Angular CDK)
+* ↔️ **Resizable Widgets**
+* 💾 **Persistent Layout** (localStorage)
+* ⚙️ **Widget Settings** (rename widget)
+* 📱 **Responsive Layout**
+
+### Widgets Implemented
+
+1. **To‑Do Widget** – CRUD-ready structure (extendable)
+2. **Weather Widget** – Mock API with loading state
+3. **Chart Widget** – Bar chart using Chart.js
+4. **Notes Widget** – Sticky-note style widget (autosave ready)
+
+### Bonus Features
+
+* 📦 Export dashboard configuration as JSON
+* 🧱 Scalable, metadata‑driven widget architecture
+
+---
+
+## 🛠️ Tech Stack
+
+* **Angular 20** (Standalone Components)
+* **TypeScript** (strict typing)
+* **Angular CDK** (Drag & Drop)
+* **Chart.js** (Charts)
+* **CSS Grid** (Layout)
+* **RxJS** (Mock async APIs)
+
+---
+
+## 📂 Project Structure
+
+```
+src/
+ ├── app/
+ │   ├── core/
+ │   │   ├── models/
+ │   │   │   └── widget.model.ts
+ │   │   └── services/
+ │   │       └── weather.service.ts
+ │   │
+ │   ├── dashboard/
+ │   │   └── dashboard/
+ │   │       ├── dashboard.ts
+ │   │       ├── dashboard.html
+ │   │       └── dashboard.css
+ │   │
+ │   ├── shared/
+ │   │   └── components/
+ │   │       ├── widget-wrapper/
+ │   │       ├── todo-widget/
+ │   │       ├── weather-widget/
+ │   │       ├── chart-widget/
+ │   │       └── notes-widget/
+ │   │
+ │   ├── app.config.ts
+ │   └── app.routes.ts
+```
+
+---
+
+## 🧠 Architecture Explanation
+
+* The dashboard is **metadata‑driven**.
+* Each widget stores:
+
+  * `type`
+  * `position` (grid x, y)
+  * `size` (width, height)
+  * widget‑specific data
+* Widgets are rendered dynamically using a **Widget Wrapper** component.
+* Drag & resize actions update the widget model, which is persisted centrally.
+
+This approach ensures:
+
+* Scalability
+* Clean separation of concerns
+* Easy feature extension
+
+---
+
+## ▶️ How to Run the Project
+
+### Prerequisites
+
+* Node.js 22+
+* Angular CLI 20+
+
+### Steps
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open browser at:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 📤 Export Dashboard
 
-## Building
+Click **Export Dashboard** to download the full dashboard configuration as a JSON file.
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## 🎯 Evaluation Alignment
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This project demonstrates:
 
-## Running unit tests
+* ✔ Clean architecture & modularity
+* ✔ Type‑safe Angular patterns
+* ✔ Smooth drag & resize interactions
+* ✔ Persistent state handling
+* ✔ Production‑ready folder structure
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+---
 
-```bash
-ng test
-```
+## 👤 Author
 
-## Running end-to-end tests
+**Jitendra Singh Goyal**
+Frontend Engineer (Angular)
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## 📝 Notes
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+* Mock APIs are used to ensure reliability during evaluation.
+* The project is intentionally framework‑agnostic at the data layer.
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Thank you for reviewing this assignment 🙌

@@ -1,0 +1,7 @@
+<div *ngIf="loading">Loading weather...</div>
+
+<div *ngIf="!loading">
+  <h4>{{ weather.city }}</h4>
+  <p>{{ weather.temp }}°C</p>
+  <small>{{ weather.condition }}</small>
+</div>
